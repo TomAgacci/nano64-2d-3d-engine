@@ -1,0 +1,45 @@
+' =========================
+' Zero Circle Math Layer
+' =========================
+
+' 2D vector type via parallel arrays
+DIM VX(255), VY(255)
+VCNT = 0
+
+FUNCTION ZC_NewVec2!(x!, y!)
+  VCNT = VCNT + 1
+  VX(VCNT) = x!
+  VY(VCNT) = y!
+  ZC_NewVec2! = VCNT
+END FUNCTION
+
+SUB ZC_GetVec2(idx, x!, y!)
+  x! = VX(idx)
+  y! = VY(idx)
+END SUB
+
+FUNCTION ZC_Dot2!(ax!, ay!, bx!, by!)
+  ZC_Dot2! = ax! * bx! + ay! * by!
+END FUNCTION
+
+FUNCTION ZC_Len2!(x!, y!)
+  ZC_Len2! = SQR(x! * x! + y! * y!)
+END FUNCTION
+
+SUB ZC_Norm2(x!, y!)
+  l! = ZC_Len2!(x!, y!)
+  IF l! <> 0 THEN
+    x! = x! / l!
+    y! = y! / l!
+  END IF
+END SUB
+
+FUNCTION ZC_Rotate2X!(x!, y!, ang!)
+  ' returns rotated x
+  ZC_Rotate2X! = x! * COS(ang!) - y! * SIN(ang!)
+END FUNCTION
+
+FUNCTION ZC_Rotate2Y!(x!, y!, ang!)
+  ' returns rotated y
+  ZC_Rotate2Y! = x! * SIN(ang!) + y! * COS(ang!)
+END FUNCTION
