@@ -1,1 +1,1 @@
-Licensed Under Creative Commons No Derivatives Non-Commercial
+Licensed Under Creative Commons Attribution No Derivatives Non-Commercial
