@@ -1,0 +1,48 @@
+' =========================
+' World / Map
+' =========================
+
+CONST MAP_W = 16
+CONST MAP_H = 16
+
+DIM MAP(MAP_W * MAP_H)
+
+' Simple box map with some inner walls
+SUB InitMap
+  FOR j = 0 TO MAP_H - 1
+    FOR i = 0 TO MAP_W - 1
+      idx = j * MAP_W + i
+      IF i = 0 OR j = 0 OR i = MAP_W - 1 OR j = MAP_H - 1 THEN
+        MAP(idx) = 1
+      ELSE
+        MAP(idx) = 0
+      END IF
+    NEXT i
+  NEXT j
+
+  ' Add a few walls
+  MAP(5 + 5 * MAP_W) = 1
+  MAP(6 + 5 * MAP_W) = 1
+  MAP(7 + 5 * MAP_W) = 1
+END SUB
+
+FUNCTION MapAt(x!, y!)
+  ix = INT(x!)
+  iy = INT(y!)
+  IF ix < 0 OR iy < 0 OR ix >= MAP_W OR iy >= MAP_H THEN
+    MapAt = 1
+  ELSE
+    MapAt = MAP(iy * MAP_W + ix)
+  END IF
+END FUNCTION
+
+' =========================
+' Camera
+' =========================
+
+camX! = 8.0
+camY! = 8.0
+camAng! = 0.0
+FOV! = 0.8  ' radians ~ 45 deg
+MOVE_SPEED! = 0.08
+TURN_SPEED! = 0.05
